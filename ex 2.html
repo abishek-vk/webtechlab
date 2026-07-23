@@ -1,0 +1,167 @@
+<section id="feedback">
+
+<style>
+#feedback{
+    background: linear-gradient(135deg,#ffe0b2,#fff3e0);
+    padding:40px;
+    border-radius:15px;
+    margin:30px auto;
+    width:70%;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+}
+
+#feedback h2{
+    text-align:center;
+    color:#d84315;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+#feedback form{
+    display:flex;
+    flex-direction:column;
+}
+
+#feedback label{
+    font-weight:bold;
+    color:#4e342e;
+    margin-top:12px;
+}
+
+#feedback input[type=text],
+#feedback input[type=email],
+#feedback input[type=tel],
+#feedback input[type=date],
+#feedback select,
+#feedback textarea{
+    padding:10px;
+    border:2px solid #ffb74d;
+    border-radius:8px;
+    font-size:16px;
+    margin-top:5px;
+    transition:0.3s;
+}
+
+#feedback input:focus,
+#feedback select:focus,
+#feedback textarea:focus{
+    border-color:#e65100;
+    outline:none;
+    box-shadow:0 0 8px orange;
+}
+
+.radio-group,
+.checkbox-group{
+    margin-top:10px;
+}
+
+.radio-group label,
+.checkbox-group label{
+    margin-right:20px;
+    font-weight:normal;
+}
+
+#feedback input[type=range]{
+    accent-color:#ff5722;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.buttons input{
+    width:48%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
+}
+
+input[type=submit]{
+    background:#2e7d32;
+}
+
+input[type=submit]:hover{
+    background:#1b5e20;
+}
+
+input[type=reset]{
+    background:#d32f2f;
+}
+
+input[type=reset]:hover{
+    background:#b71c1c;
+}
+</style>
+
+<h2>Customer Feedback Form</h2>
+
+<form>
+
+<label>Full Name</label>
+<input type="text"
+placeholder="Enter your name"
+pattern="[A-Za-z ]+"
+required>
+
+<label>Email Address</label>
+<input type="email"
+placeholder="Enter your email"
+required>
+
+<label>Phone Number</label>
+<input type="tel"
+placeholder="10-digit phone number"
+pattern="[0-9]{10}"
+required>
+
+<label>Date of Visit</label>
+<input type="date" required>
+
+<label>How was the Food?</label>
+
+<div class="radio-group">
+<label><input type="radio" name="food" required> Excellent</label>
+<label><input type="radio" name="food"> Good</label>
+<label><input type="radio" name="food"> Average</label>
+<label><input type="radio" name="food"> Poor</label>
+</div>
+
+<label>What did you enjoy?</label>
+
+<div class="checkbox-group">
+<label><input type="checkbox"> Food</label>
+<label><input type="checkbox"> Service</label>
+<label><input type="checkbox"> Ambience</label>
+<label><input type="checkbox"> Cleanliness</label>
+</div>
+
+<label>Would you recommend us?</label>
+
+<select required>
+<option value="">--Select an Option--</option>
+<option>Definitely</option>
+<option>Maybe</option>
+<option>Not Really</option>
+</select>
+
+<label>Overall Rating ⭐</label>
+<input type="range" min="1" max="10">
+
+<label>Share Your Experience</label>
+<textarea rows="5"
+placeholder="Tell us about your dining experience..."></textarea>
+
+<div class="buttons">
+<input type="submit" value="Submit Feedback">
+<input type="reset" value="Clear Form">
+</div>
+
+</form>
+
+</section>
