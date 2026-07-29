@@ -3,119 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <title>Foodie's Restaurant</title>
+
+    <style>
+        body{
+            background-color:#FFF8DC;
+            font-family:Arial, sans-serif;
+            margin:20px;
+        }
+
+        header{
+            background-color:#FF6B35;
+            color:white;
+            text-align:center;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        nav{
+            background-color:#FFD166;
+            text-align:center;
+            padding:10px;
+            border-radius:8px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:#000080;
+            font-weight:bold;
+            margin:15px;
+        }
+
+        section{
+            background-color:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:10px;
+            box-shadow:2px 2px 8px gray;
+        }
+
+        h2{
+            color:#D62828;
+        }
+
+        table{
+            width:60%;
+            border-collapse:collapse;
+            margin:auto;
+        }
+
+        th{
+            background-color:#06D6A0;
+            color:white;
+            padding:10px;
+        }
+
+        td{
+            background-color:#F1FAEE;
+            text-align:center;
+            padding:10px;
+        }
+
+        input, textarea{
+            width:95%;
+            padding:8px;
+            border:1px solid gray;
+            border-radius:5px;
+        }
+
+        input[type="submit"]{
+            background-color:#118AB2;
+            color:white;
+            border:none;
+            padding:10px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        input[type="submit"]:hover{
+            background-color:#073B4C;
+        }
+
+        footer{
+            background-color:#FF6B35;
+            color:white;
+            text-align:center;
+            padding:10px;
+            border-radius:8px;
+            margin-top:20px;
+        }
+    </style>
+
 </head>
 
 <body>
-    <header>
-        <h1>Foodie's Restaurant</h1>
-        <p>Fresh Food | Great Taste | Happy Moments</p>
-    </header>
 
-    <hr>
-    <nav>
-        <a href="#home">Home</a> |
-        <a href="#menu">Menu</a> |
-        <a href="#about">About</a> |
-        <a href="#contact">Contact</a>
-    </nav>
+<header>
+    <h1>🍽 Foodie's Restaurant</h1>
+    <p>Fresh Food | Great Taste | Happy Moments</p>
+</header>
 
-    <hr>
-    <main>
-        <section id="home">
-            <h2>Welcome</h2>
+<br>
 
-            <article>
-                <p>
-                    Welcome to Foodie's Restaurant. We serve delicious,
-                    fresh, and hygienic food prepared with high-quality
-                    ingredients. Our goal is to provide a memorable dining
-                    experience for every customer.
-                </p>
-            </article>
-        </section>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
 
-        <hr>
-        <section id="menu">
+<main>
 
-            <h2>Our Menu</h2>
+<section id="home">
+    <h2>Welcome</h2>
 
-            <table border="1" cellpadding="8">
-                <tr>
-                    <th>Food Item</th>
-                    <th>Price</th>
-                </tr>
+    <p>
+        Welcome to <b>Foodie's Restaurant</b>. We serve delicious,
+        fresh and hygienic food prepared using quality ingredients.
+        Enjoy a memorable dining experience with your family and friends.
+    </p>
 
-                <tr>
-                    <td>Veg Burger</td>
-                    <td>₹120</td>
-                </tr>
+</section>
 
-                <tr>
-                    <td>Chicken Pizza</td>
-                    <td>₹280</td>
-                </tr>
+<section id="menu">
 
-                <tr>
-                    <td>Fried Rice</td>
-                    <td>₹180</td>
-                </tr>
+    <h2>🍕 Our Menu</h2>
 
-                <tr>
-                    <td>Pasta</td>
-                    <td>₹200</td>
-                </tr>
+    <table border="1">
 
-                <tr>
-                    <td>Ice Cream</td>
-                    <td>₹90</td>
-                </tr>
-            </table>
+        <tr>
+            <th>Food Item</th>
+            <th>Price</th>
+        </tr>
 
-        </section>
+        <tr>
+            <td>Veg Burger</td>
+            <td>₹120</td>
+        </tr>
 
-        <hr>
-        <section id="about">
+        <tr>
+            <td>Chicken Pizza</td>
+            <td>₹280</td>
+        </tr>
 
-            <h2>About Us</h2>
+        <tr>
+            <td>Fried Rice</td>
+            <td>₹180</td>
+        </tr>
 
-            <p>
-                Foodie's Restaurant has been serving customers since 2015.
-                We specialize in Indian, Chinese, and Italian cuisines.
-                Our chefs prepare every meal with care to ensure the best
-                taste and quality.
-            </p>
+        <tr>
+            <td>Pasta</td>
+            <td>₹200</td>
+        </tr>
 
-        </section>
+        <tr>
+            <td>Ice Cream</td>
+            <td>₹90</td>
+        </tr>
 
-        <hr>
+    </table>
 
-        <hr>
-        <section id="contact">
+</section>
 
-            <h2>Contact Us</h2>
+<section id="about">
 
-            <form>
+    <h2>About Us</h2>
 
-                <label>Name:</label><br>
-                <input type="text" placeholder="Enter your name"><br><br>
+    <p>
+        Foodie's Restaurant has been serving customers since 2015.
+        We specialize in Indian, Chinese and Italian cuisines.
+        Our experienced chefs prepare every meal with care to
+        provide the best taste and quality.
+    </p>
 
-                <label>Email:</label><br>
-                <input type="email" placeholder="Enter your email"><br><br>
+</section>
 
-                <label>Phone:</label><br>
-                <input type="tel" placeholder="Enter your phone number"><br><br>
+<section id="contact">
 
-                <label>Message:</label><br>
-                <textarea rows="5" cols="30"></textarea><br><br>
+    <h2>📞 Contact Us</h2>
 
-                <input type="submit" value="Send">
+    <form>
 
-            </form>
+        <label><b>Name</b></label><br>
+        <input type="text" placeholder="Enter your name"><br><br>
 
-        </section>
+        <label><b>Email</b></label><br>
+        <input type="email" placeholder="Enter your email"><br><br>
 
-    </main>
+        <label><b>Phone</b></label><br>
+        <input type="tel" placeholder="Enter your phone number"><br><br>
 
-    <hr>
+        <label><b>Message</b></label><br>
+        <textarea rows="5" placeholder="Enter your message"></textarea><br><br>
+
+        <input type="submit" value="Send Message">
+
+    </form>
+
+</section>
+
+</main>
+
+
+
 </body>
 </html>
