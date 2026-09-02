@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Haven Restaurant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8ef;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #3b1f1f;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #f5c16c;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #f5c16c;
+        }
+
+        /* Hero */
+        .hero {
+            height: 420px;
+            background: linear-gradient(
+                rgba(0,0,0,.55),
+                rgba(0,0,0,.55)
+            ),
+            url("restaurant.jpg") center/cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #d49a35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b77d22;
+        }
+
+        /* Common section */
+        section {
+            padding: 50px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #3b1f1f;
+            margin-bottom: 30px;
+        }
+
+        /* Food cards */
+        .foods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #0002;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card h3 {
+            color: #3b1f1f;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #d18d20;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Filter */
+        .filters {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .filters button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            background: #3b1f1f;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #d49a35;
+        }
+
+        /* Special */
+        .special {
+            background: #3b1f1f;
+            color: white;
+            text-align: center;
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .special h2 {
+            color: #f5c16c;
+        }
+
+        /* Order form */
+        .order {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .order label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .order input,
+        .order select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .order input:focus,
+        .order select:focus {
+            outline: 2px solid #d49a35;
+        }
+
+        #bill {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3d6;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #3b1f1f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive */
+        @media(max-width: 800px) {
+            .foods {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>Gourmet Haven</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#special">Special</a>
+            <a href="#order">Order</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Experience Fine Dining</h1>
+            <p>Delicious food • Great ambience • Wonderful memories</p>
+
+            <button class="btn" onclick="showWelcome()">
+                Explore Restaurant
+            </button>
+
+            <p id="welcome"></p>
+        </div>
+    </section>
+
+
+    <!-- Menu -->
+    <section id="menu">
+
+        <h2>Our Signature Dishes</h2>
+
+        <div class="filters">
+            <button onclick="showAll()">All</button>
+            <button onclick="showVeg()">Vegetarian</button>
+            <button onclick="showNonVeg()">Non-Vegetarian</button>
+        </div>
+
+        <div class="foods">
+
+            <div class="card veg">
+                <img src="pizza.jpg" alt="Pizza">
+
+                <div class="card-content">
+                    <h3>Italian Pizza</h3>
+                    <p>Fresh vegetables, cheese and delicious Italian herbs.</p>
+                    <p class="price">₹250</p>
+                </div>
+            </div>
+
+
+            <div class="card nonveg">
+                <img src="biryani.jpg" alt="Biryani">
+
+                <div class="card-content">
+                    <h3>Chicken Biryani</h3>
+                    <p>Traditional aromatic biryani with tender chicken.</p>
+                    <p class="price">₹320</p>
+                </div>
+            </div>
+
+
+            <div class="card veg">
+                <img src="pasta.jpg" alt="Pasta">
+
+                <div class="card-content">
+                    <h3>Creamy Pasta</h3>
+                    <p>Rich creamy pasta prepared with fresh ingredients.</p>
+                    <p class="price">₹220</p>
+                </div>
+            </div>
+
+
+            <div class="card nonveg">
+                <img src="burger.jpg" alt="Burger">
+
+                <div class="card-content">
+                    <h3>Chicken Burger</h3>
+                    <p>Juicy chicken patty served with fresh vegetables.</p>
+                    <p class="price">₹180</p>
+                </div>
+            </div>
+
+
+            <div class="card veg">
+                <img src="paneer.jpg" alt="Paneer">
+
+                <div class="card-content">
+                    <h3>Paneer Tikka</h3>
+                    <p>Soft paneer grilled with aromatic Indian spices.</p>
+                    <p class="price">₹240</p>
+                </div>
+            </div>
+
+
+            <div class="card nonveg">
+                <img src="steak.jpg" alt="Steak">
+
+                <div class="card-content">
+                    <h3>Grilled Steak</h3>
+                    <p>Perfectly grilled steak served with fresh vegetables.</p>
+                    <p class="price">₹550</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Today's Special -->
+    <section id="special">
+
+        <div class="special">
+
+            <h2>Chef's Special</h2>
+
+            <p id="specialText">
+                Today's special dish is our signature Chicken Biryani!
+            </p>
+
+            <button class="btn" id="specialBtn">
+                Show Special
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Order -->
+    <section id="order">
+
+        <h2>Place Your Order</h2>
+
+        <div class="order">
+
+            <label for="name">Customer Name</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+            >
+
+
+            <label for="dish">Select Dish</label>
+
+            <select id="dish">
+
+                <option value="250">
+                    Italian Pizza - ₹250
+                </option>
+
+                <option value="320">
+                    Chicken Biryani - ₹320
+                </option>
+
+                <option value="220">
+                    Creamy Pasta - ₹220
+                </option>
+
+                <option value="180">
+                    Chicken Burger - ₹180
+                </option>
+
+                <option value="240">
+                    Paneer Tikka - ₹240
+                </option>
+
+                <option value="550">
+                    Grilled Steak - ₹550
+                </option>
+
+            </select>
+
+
+            <label for="quantity">Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                value="1"
+                min="1"
+            >
+
+
+            <button class="btn" id="calculate">
+                Calculate Bill
+            </button>
+
+
+            <div id="bill">
+                Your bill will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Gourmet Haven Restaurant</p>
+        <p>Good Food • Good Mood</p>
+    </footer>
+
+
+    <script>
+
+        /* getElementById + innerHTML + onclick */
+
+        function showWelcome() {
+
+            document.getElementById("welcome").innerHTML =
+                "Welcome to Gourmet Haven! Enjoy our delicious dishes.";
+
+        }
+
+
+        /* getElementsByClassName */
+
+        function showAll() {
+
+            let foods =
+                document.getElementsByClassName("card");
+
+            for(let i = 0; i < foods.length; i++) {
+
+                foods[i].style.display = "block";
+
+            }
+
+        }
+
+
+        /* DOM + filtering */
+
+        function showVeg() {
+
+            let foods =
+                document.getElementsByClassName("card");
+
+            for(let i = 0; i < foods.length; i++) {
+
+                if(foods[i].classList.contains("veg"))
+                    foods[i].style.display = "block";
+
+                else
+                    foods[i].style.display = "none";
+
+            }
+
+        }
+
+
+        function showNonVeg() {
+
+            let foods =
+                document.getElementsByClassName("card");
+
+            for(let i = 0; i < foods.length; i++) {
+
+                if(foods[i].classList.contains("nonveg"))
+                    foods[i].style.display = "block";
+
+                else
+                    foods[i].style.display = "none";
+
+            }
+
+        }
+
+
+        /* addEventListener */
+
+        document
+            .getElementById("specialBtn")
+            .addEventListener("click", function() {
+
+                document
+                    .getElementById("specialText")
+                    .innerHTML =
+                    "Chef's Special: Chicken Biryani with raita and dessert!";
+
+            });
+
+
+        document
+            .getElementById("dish")
+            .addEventListener("change", function() {
+
+                document
+                    .getElementById("bill")
+                    .innerHTML =
+                    "Dish selected successfully.";
+
+            });
+
+
+        /* keyup event */
+
+        document
+            .getElementById("name")
+            .addEventListener("keyup", function() {
+
+                if(this.value.length > 0) {
+
+                    this.style.background = "#fff8df";
+
+                } else {
+
+                    this.style.background = "white";
+
+                }
+
+            });
+
+
+        /* click event + calculation */
+
+        document
+            .getElementById("calculate")
+            .addEventListener("click", function() {
+
+                let name =
+                    document.getElementById("name").value;
+
+                let price =
+                    Number(document.getElementById("dish").value);
+
+                let quantity =
+                    Number(document.getElementById("quantity").value);
+
+                if(name === "") {
+
+                    document.getElementById("bill").innerHTML =
+                        "Please enter your name.";
+
+                    return;
+
+                }
+
+                let total = price * quantity;
+
+                document.getElementById("bill").innerHTML =
+                    "Thank you, " + name +
+                    "! Your total bill is ₹" + total;
+
+            });
+
+
+        /* mouseover event */
+
+        let cards =
+            document.getElementsByClassName("card");
+
+        for(let i = 0; i < cards.length; i++) {
+
+            cards[i].addEventListener("mouseover", function() {
+
+                this.style.cursor = "pointer";
+
+            });
+
+        }
+
+
+        /* load event */
+
+        window.addEventListener("load", function() {
+
+            console.log("Gourmet Haven webpage loaded successfully.");
+
+        });
+
+    </script>
+
+</body>
+</html>
