@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gourmet Haven - JavaScript Timer Functions and Arrays">
+    <title>Gourmet Haven - Ex 6</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fdf3e7;
+            color: #333;
+            transition: background-color 1s;
+        }
+
+        /* Navbar */
+        nav {
+            background: #3b1f1f;
+            padding: 14px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #f5c16c;
+            font-size: 18px;
+        }
+
+        .clock {
+            text-align: right;
+        }
+
+        #time {
+            color: #f5c16c;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        #date {
+            color: white;
+            font-size: 12px;
+        }
+
+        /* Banner */
+        .banner {
+            background: #5d4037;
+            color: white;
+            text-align: center;
+            padding: 40px 8%;
+        }
+
+        .banner h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        #bgInfo {
+            color: #f5c16c;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* Cards */
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .card h3 {
+            color: #3b1f1f;
+            margin-bottom: 12px;
+        }
+
+        #para1 {
+            font-size: 16px;
+            line-height: 1.6;
+            transition: font-size .3s;
+            cursor: pointer;
+        }
+
+        /* Road and car */
+        .road {
+            position: relative;
+            height: 80px;
+            background: #555;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .road::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            border-top: 2px dashed white;
+        }
+
+        #img {
+            display: inline-block;
+            font-size: 50px;
+            line-height: 80px;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            background: #d49a35;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .btn:hover {
+            background: #b77d22;
+        }
+
+        .btn.dark {
+            background: #3b1f1f;
+        }
+
+        #carStatus {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Student details */
+        #studentList p {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #3b1f1f;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #eee;
+        }
+
+        .before {
+            color: #b5530b;
+            font-weight: bold;
+        }
+
+        .after {
+            color: #1b7a2b;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #3b1f1f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .clock {
+                text-align: center;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation with Digital Clock -->
+    <nav>
+        <h2>Gourmet Haven</h2>
+
+        <div class="clock">
+            <div id="time">--:--:--</div>
+            <div id="date"></div>
+        </div>
+    </nav>
+
+
+    <!-- Banner -->
+    <section class="banner">
+        <h1>Digital Clock &amp; Dynamic Background!</h1>
+        <p>We are open from 10:00 AM to 11:00 PM • The page colour changes every 30 seconds</p>
+        <p id="bgInfo">Current background: rgb(253, 243, 231)</p>
+    </section>
+
+
+    <main>
+
+        <!-- Change Font Size -->
+        <div class="card">
+            <h3>Change Font Size – Chef's Note</h3>
+
+            <p id="para1" onmouseover="incSize()" onmouseout="decSize()">
+                Move the cursor over me to zoom in... Every dish at Gourmet Haven is prepared
+                fresh with hand-picked ingredients and authentic spices.
+            </p>
+        </div>
+
+
+        <!-- Move and Stop the Car -->
+        <div class="card">
+            <h3>Home Delivery Tracker</h3>
+
+            <div class="road" id="road">
+                <span id="img">🚗</span>
+            </div>
+
+            <button class="btn" onclick="moveRight()">Move</button>
+            <button class="btn dark" onclick="stop()">Stop</button>
+
+            <p id="carStatus">Delivery car is waiting at the restaurant.</p>
+        </div>
+
+
+        <!-- Class and Object -->
+        <div class="card">
+            <h3>Today's Special (Class and Object)</h3>
+            <p id="special"></p>
+        </div>
+
+
+        <!-- Array of Objects -->
+        <div class="card">
+            <h3>Culinary Internship – Student Details</h3>
+
+            <div id="studentList"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register No</th>
+                        <th>Year of Birth</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Gourmet Haven • Web Technology Lab – Ex. 6</p>
+    </footer>
+
+
+    <script>
+
+        /* 1. Digital Clock – Date Object and setInterval() */
+
+        var days = ["Sunday", "Monday", "Tuesday", "Wednesday",
+                    "Thursday", "Friday", "Saturday"];
+
+        function display() {
+
+            var d = new Date();
+            var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+            var ampm = h >= 12 ? "PM" : "AM";
+
+            h = h % 12 || 12;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            document.getElementById("time").innerHTML =
+                h + ":" + m + ":" + s + " " + ampm;
+
+            document.getElementById("date").innerHTML =
+                days[d.getDay()] + ", " + d.getDate() + "/" +
+                (d.getMonth() + 1) + "/" + d.getFullYear();
+
+        }
+
+        display();
+        setInterval(display, 1000);
+
+
+        /* 2. Change Background Colour Every 30 Seconds */
+
+        function setBackgroundColor() {
+
+            var red   = Math.floor(Math.random() * 100) + 155;
+            var green = Math.floor(Math.random() * 100) + 155;
+            var blue  = Math.floor(Math.random() * 100) + 155;
+            var color = "rgb(" + red + "," + green + "," + blue + ")";
+
+            document.getElementsByTagName("body")[0]
+                .style.backgroundColor = color;
+
+            document.getElementById("bgInfo").innerHTML =
+                "Current background: " + color;
+
+        }
+
+        setInterval(setBackgroundColor, 30000);
+
+
+        /* 3. Change Font Size – onmouseover and onmouseout */
+
+        function incSize() {
+            document.getElementById("para1").style.fontSize = "28px";
+        }
+
+        function decSize() {
+            document.getElementById("para1").style.fontSize = "16px";
+        }
+
+
+        /* 4. Move and Stop the Car – setTimeout() and clearTimeout() */
+
+        var imgObj, road, animate;
+
+        function init() {
+
+            imgObj = document.getElementById("img");
+            imgObj.style.position = "relative";
+            imgObj.style.left = "0px";
+
+            road = document.getElementById("road").offsetWidth;
+
+        }
+
+        function moveRight() {
+
+            // avoid stacking timers when Move is clicked repeatedly
+            clearTimeout(animate);
+
+            road = document.getElementById("road").offsetWidth;
+
+            var left = parseInt(imgObj.style.left) + 2;
+            if (left > road - 60) left = 0;
+
+            imgObj.style.left = left + "px";
+            document.getElementById("carStatus").innerHTML =
+                "Delivery car is on the way...";
+
+            animate = setTimeout(moveRight, 10);
+
+        }
+
+        function stop() {
+
+            clearTimeout(animate);
+            imgObj.style.left = "0px";
+
+            document.getElementById("carStatus").innerHTML =
+                "Delivery car is waiting at the restaurant.";
+
+        }
+
+        window.onload = init;
+
+
+        /* 5. Class and Object */
+
+        class Dish {
+
+            constructor(name, price) {
+                this.dishname = name;
+                this.price = price;
+            }
+
+            present() {
+                return "Today's special is " + this.dishname +
+                       " for just ₹" + this.price + "!";
+            }
+
+        }
+
+        var special = new Dish("Chicken Biryani", 320);
+        document.getElementById("special").innerHTML = special.present();
+
+
+        /* 6. Array of Objects and if/else Categorization */
+
+        var students = [
+            { name: "John",    regno: "UR13CS129",   yob: 1995 },
+            { name: "Abishek", regno: "URK24CS1246", yob: 2006 },
+            { name: "Priya",   regno: "URK24CS1210", yob: 2005 },
+            { name: "Rahul",   regno: "UR17CS045",   yob: 1999 },
+            { name: "Divya",   regno: "URK24CS1233", yob: 2006 }
+        ];
+
+        var list = "";
+        var rows = "";
+        var category, cls;
+
+        for (var i = 0; i < students.length; i++) {
+
+            list += "<p>" + students[i].name + "'s Register Number is " +
+                    students[i].regno + "</p>";
+
+            if (students[i].yob < 2000) {
+                category = "Born before 2000";
+                cls = "before";
+            }
+            else {
+                category = "Born in/after 2000";
+                cls = "after";
+            }
+
+            rows += "<tr><td>" + students[i].name + "</td><td>" +
+                    students[i].regno + "</td><td>" +
+                    students[i].yob + "</td><td class='" + cls + "'>" +
+                    category + "</td></tr>";
+
+        }
+
+        document.getElementById("studentList").innerHTML = list;
+        document.getElementById("studentTable").innerHTML = rows;
+
+    </script>
+
+</body>
+</html>

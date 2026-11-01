@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Order List - Abi's Foodie Restaurant</title>
+
+    <script src="https://code.angularjs.org/1.6.9/angular.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-top: 5px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #f4a261;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        section {
+            background: white;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e63946;
+            margin-top: 0;
+        }
+
+        input {
+            width: 220px;
+            padding: 7px;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #06a77d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+
+        button:hover {
+            background: #04805f;
+        }
+
+        ul {
+            display: inline-block;
+            text-align: left;
+            min-width: 200px;
+        }
+
+        li {
+            margin: 4px 0;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍽 Abi's Foodie Restaurant</h1>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </header>
+
+    <nav>
+        <a href="review.html">Customer Reviews</a>
+        <a href="bill.html">Bill Calculator</a>
+        <a href="order.html">Food Order List</a>
+    </nav>
+
+    <section>
+        <div ng-app="orderApp" ng-controller="orderCtrl">
+            <h2>Food Order List</h2>
+
+            <input ng-model="item" placeholder="Enter food item">
+            <button ng-click="add()">Add</button>
+
+            <ul>
+                <li ng-repeat="t in items track by $index">{{ t }}</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>© 2026 Abi's Foodie Restaurant</footer>
+
+    <script>
+        angular.module("orderApp", [])
+        .controller("orderCtrl", function($scope){
+            $scope.items = [];
+
+            $scope.add = function(){
+                if($scope.item){
+                    $scope.items.push($scope.item);
+                    $scope.item = "";
+                }
+            };
+        });
+    </script>
+
+</body>
+</html>

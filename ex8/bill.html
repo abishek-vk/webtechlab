@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Calculator - Abi's Foodie Restaurant</title>
+
+    <script src="https://code.angularjs.org/1.6.9/angular.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-top: 5px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #f4a261;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        section {
+            background: white;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e63946;
+            margin-top: 0;
+        }
+
+        input, select {
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        input {
+            width: 110px;
+        }
+
+        .res {
+            color: #06a77d;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍽 Abi's Foodie Restaurant</h1>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </header>
+
+    <nav>
+        <a href="review.html">Customer Reviews</a>
+        <a href="bill.html">Bill Calculator</a>
+        <a href="order.html">Food Order List</a>
+    </nav>
+
+    <section>
+        <div ng-app="calcApp" ng-controller="calcCtrl">
+            <h2>Bill Calculator</h2>
+
+            <input type="number" ng-model="a" placeholder="Number 1">
+            <select ng-model="op">
+                <option>+</option>
+                <option>-</option>
+                <option>*</option>
+                <option>/</option>
+            </select>
+            <input type="number" ng-model="b" placeholder="Number 2">
+
+            <p class="res">Result : {{ result() }}</p>
+        </div>
+    </section>
+
+    <footer>© 2026 Abi's Foodie Restaurant</footer>
+
+    <script>
+        angular.module("calcApp", [])
+        .controller("calcCtrl", function($scope){
+            $scope.op = "+";
+
+            $scope.result = function(){
+                if($scope.op == "+") return $scope.a + $scope.b;
+                if($scope.op == "-") return $scope.a - $scope.b;
+                if($scope.op == "*") return $scope.a * $scope.b;
+                if($scope.op == "/") return $scope.a / $scope.b;
+            };
+        });
+    </script>
+
+</body>
+</html>

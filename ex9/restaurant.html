@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abi's Foodie Restaurant - Routing</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-top: 5px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #f4a261;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        section {
+            background: white;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+        }
+
+        h2 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .center {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .big {
+            font-size: 48px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 70%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #06d6a0;
+            color: white;
+            padding: 8px;
+        }
+
+        td {
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        input, select {
+            width: 220px;
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #06a77d;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        button:hover {
+            background: #04805f;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body ng-app="foodApp">
+
+    <header>
+        <h1>🍽 Abi's Foodie Restaurant</h1>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </header>
+
+    <nav>
+        <a href="#!/">Home</a>
+        <a href="#!/menu">Menu</a>
+        <a href="#!/booking">Table Booking</a>
+        <a href="#!/contact">Contact</a>
+    </nav>
+
+    <section>
+        <div ng-view></div>
+    </section>
+
+    <footer>© 2026 Abi's Foodie Restaurant</footer>
+
+
+    <!-- Pages -->
+    <script type="text/ng-template" id="home.htm">
+        <h2>Welcome to Abi's Foodie</h2>
+        <p class="big">&#127829; &#127828; &#127836; &#127856;</p>
+        <p class="center">Fresh food made with love. We serve Indian, Chinese and Italian dishes.</p>
+    </script>
+
+    <script type="text/ng-template" id="menu.htm">
+        <h2>Our Menu</h2>
+        <table>
+            <tr><th>Food Item</th><th>Price</th></tr>
+            <tr><td>Veg Burger</td><td>Rs.120</td></tr>
+            <tr><td>Chicken Biryani</td><td>Rs.220</td></tr>
+            <tr><td>Paneer Butter Masala</td><td>Rs.180</td></tr>
+            <tr><td>Cold Coffee</td><td>Rs.110</td></tr>
+        </table>
+    </script>
+
+    <script type="text/ng-template" id="booking.htm">
+        <h2>Table Booking</h2>
+        <div class="center">
+            <input ng-model="cname" placeholder="Your Name"><br>
+            <input type="date" ng-model="bdate"><br>
+            <select ng-model="persons">
+                <option value="">No. of Persons</option>
+                <option>2</option><option>4</option><option>6</option>
+            </select><br>
+            <button ng-click="booked = true">Book Table</button>
+            <p ng-show="booked">Table booked for {{ cname }} ({{ persons }} persons)</p>
+        </div>
+    </script>
+
+    <script type="text/ng-template" id="contact.htm">
+        <h2>Contact Us</h2>
+        <p class="center">&#128205; 12, Main Road, City Centre<br>
+            &#128222; +91 98765 43210<br>
+            &#9993; info@abisfoodie.com</p>
+    </script>
+
+
+    <!-- Routing -->
+    <script>
+        var app = angular.module("foodApp", ["ngRoute"]);
+
+        app.config(function($routeProvider){
+            $routeProvider
+            .when("/", { templateUrl : "home.htm" })
+            .when("/menu", { templateUrl : "menu.htm" })
+            .when("/booking", { templateUrl : "booking.htm" })
+            .when("/contact", { templateUrl : "contact.htm" })
+            .otherwise({ redirectTo : "/" });
+        });
+    </script>
+
+</body>
+</html>

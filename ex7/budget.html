@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator - Abi's Foodie Restaurant</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-top: 5px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #f4a261;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        section {
+            background: white;
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e63946;
+            margin-top: 0;
+        }
+
+        input {
+            width: 60px;
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        #amt {
+            width: 130px;
+        }
+
+        button {
+            background: #06a77d;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #04805f;
+        }
+
+        .boxes {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            display: none;
+            width: 130px;
+            padding: 12px;
+            margin: 5px;
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        #b1 { background: blue; }
+        #b2 { background: green; }
+        #b3 { background: red; }
+        #b4 { background: deeppink; }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍽 Abi's Foodie Restaurant</h1>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </header>
+
+    <nav>
+        <a href="budget.html">Budget Calculator</a>
+        <a href="cake.html">Cake Order</a>
+        <a href="car.html">Car Workshop</a>
+    </nav>
+
+    <section>
+        <h2>Budget Calculator App</h2>
+
+        <p>Enter Amount that you want to Manage</p>
+        <input type="number" id="amt" placeholder="Amount">
+
+        <p>How would you like to divide your money?</p>
+
+        Room Rent(%) <input type="number" id="rent">
+        Accessories(%) <input type="number" id="acc">
+        Emergency(%) <input type="number" id="emg">
+        Saving(%) <input type="number" id="save">
+        <br>
+
+        <button id="btn">Evaluate My Money</button>
+
+        <div class="boxes">
+            <span class="box" id="b1"></span>
+            <span class="box" id="b2"></span>
+            <span class="box" id="b3"></span>
+            <span class="box" id="b4"></span>
+        </div>
+    </section>
+
+    <footer>© 2026 Abi's Foodie Restaurant</footer>
+
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                let amt = Number($("#amt").val());
+                let r = Number($("#rent").val());
+                let a = Number($("#acc").val());
+                let e = Number($("#emg").val());
+                let s = Number($("#save").val());
+
+                if(r + a + e + s != 100){
+                    alert("Cannot divide the amount! Total must be 100%");
+                }
+                else{
+                    $("#b1").html("Room Rent<br>Rs." + amt * r / 100);
+                    $("#b2").html("Accessories<br>Rs." + amt * a / 100);
+                    $("#b3").html("Emergency<br>Rs." + amt * e / 100);
+                    $("#b4").html("Saving<br>Rs." + amt * s / 100);
+                    $(".box").show();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Abi's Foodie Restaurant</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        section {
+            background: white;
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+        }
+
+        h2 {
+            color: #1d3fbf;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        td {
+            padding: 6px;
+            color: #1d3fbf;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 200px;
+            padding: 4px;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 4px;
+        }
+
+        button {
+            background: #06a77d;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #04805f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Abi's Foodie Restaurant</header>
+
+    <section>
+        <h2>User Registration Form</h2>
+
+        <form action="/server" method="post">
+            <table align="center">
+                <tr><td>Name*</td><td><input type="text" name="name" required></td></tr>
+                <tr><td>Password*</td><td><input type="password" name="password" required></td></tr>
+                <tr><td>Age*</td><td><input type="number" name="age" min="18" max="60" required></td></tr>
+                <tr><td>Mobile Number*</td><td><input type="text" name="mobile" pattern="[0-9]{10}" required></td></tr>
+                <tr><td>Email*</td><td><input type="email" name="email" required></td></tr>
+                <tr><td>Gender*</td><td>
+                    <input type="radio" name="gender" value="Male" required> Male
+                    <input type="radio" name="gender" value="Female"> Female</td></tr>
+                <tr><td>State*</td><td><select name="state" required>
+                    <option value="">--Select--</option>
+                    <option>Tamilnadu</option>
+                    <option>Kerala</option>
+                    <option>Karnataka</option>
+                </select></td></tr>
+                <tr><td>Skills*</td><td>
+                    <input type="checkbox" name="skills" value="Java Script"> Java Script
+                    <input type="checkbox" name="skills" value="Python"> Python
+                    <input type="checkbox" name="skills" value="C++"> C++
+                    <input type="checkbox" name="skills" value="Java"> Java</td></tr>
+                <tr><td></td><td><button type="submit">Submit</button></td></tr>
+            </table>
+        </form>
+    </section>
+
+</body>
+</html>

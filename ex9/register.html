@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Abi's Foodie Restaurant</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf0dc;
+        }
+
+        header {
+            background: #e63946;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-top: 5px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #f4a261;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+        }
+
+        section {
+            background: white;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0003;
+        }
+
+        h2 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        td {
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        .lbl {
+            color: #1d3fbf;
+            font-size: 14px;
+            padding-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="email"],
+        select {
+            width: 200px;
+            padding: 6px;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        input.ng-touched.ng-invalid {
+            border-color: red;
+        }
+
+        .err {
+            display: block;
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        button {
+            background: #06a77d;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #bbb;
+            cursor: not-allowed;
+        }
+
+        .ok {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body ng-app="">
+
+    <header>
+        <h1>🍽 Abi's Foodie Restaurant</h1>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </header>
+
+    <nav>
+        <a href="register.html">Registration</a>
+        <a href="restaurant.html">Restaurant Website</a>
+    </nav>
+
+    <section>
+        <h2>User Registration Form</h2>
+
+        <form name="f" novalidate>
+            <table>
+                <tr><td class="lbl">Name*</td>
+                    <td><input type="text" name="name" ng-model="name" required ng-pattern="/^[a-zA-Z ]+$/">
+                    <span class="err" ng-show="f.name.$touched && f.name.$error.required">Name is required</span>
+                    <span class="err" ng-show="f.name.$error.pattern">Name should not contain numbers</span></td></tr>
+
+                <tr><td class="lbl">Password*</td>
+                    <td><input type="password" name="pwd" ng-model="pwd" required
+                        ng-pattern="/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$/">
+                    <span class="err" ng-show="f.pwd.$touched && f.pwd.$error.required">Password is required</span>
+                    <span class="err" ng-show="f.pwd.$error.pattern">Min 8 characters with 1 uppercase, 1 lowercase and 1 number</span></td></tr>
+
+                <tr><td class="lbl">Age*</td>
+                    <td><input type="number" name="age" ng-model="age" required min="18" max="30">
+                    <span class="err" ng-show="f.age.$touched && f.age.$error.required">Age is required</span>
+                    <span class="err" ng-show="f.age.$error.min || f.age.$error.max">Age should be within 18 to 30</span></td></tr>
+
+                <tr><td class="lbl">Mobile Number*</td>
+                    <td><input type="text" name="mob" ng-model="mob" required ng-pattern="/^[0-9]{10}$/">
+                    <span class="err" ng-show="f.mob.$touched && f.mob.$error.required">Mobile number is required</span>
+                    <span class="err" ng-show="f.mob.$error.pattern">Mobile number should be 10 digits</span></td></tr>
+
+                <tr><td class="lbl">Email*</td>
+                    <td><input type="email" name="email" ng-model="email" required>
+                    <span class="err" ng-show="f.email.$touched && f.email.$error.required">Email is required</span>
+                    <span class="err" ng-show="f.email.$error.email">Enter a valid email</span></td></tr>
+
+                <tr><td class="lbl">Gender*</td>
+                    <td><input type="radio" name="gender" ng-model="gender" value="Male" required> Male
+                        <input type="radio" name="gender" ng-model="gender" value="Female" required> Female</td></tr>
+
+                <tr><td class="lbl">State*</td>
+                    <td><select name="state" ng-model="state" required>
+                        <option value="">--Select--</option>
+                        <option>Tamilnadu</option>
+                        <option>Kerala</option>
+                        <option>Karnataka</option>
+                    </select></td></tr>
+
+                <tr><td></td><td><button ng-disabled="f.$invalid" ng-click="done = true">Submit</button></td></tr>
+            </table>
+
+            <p class="ok" ng-show="done">Registration Successful! Welcome {{ name }}</p>
+        </form>
+    </section>
+
+    <footer>© 2026 Abi's Foodie Restaurant</footer>
+
+</body>
+</html>
